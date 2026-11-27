@@ -1389,6 +1389,8 @@ html.tc-splash-off .tc-splash { display: none; }
 .tc-editorial .ed-products figure::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 12%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(14 15 16 / .22), transparent); }
 .tc-editorial .ed-products img { position: relative; z-index: 1; max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .6s var(--cx-ease); }
 .tc-editorial .ed-products figure:hover img { transform: translateY(-6px) scale(1.02); }
+.tc-editorial .ed-product { display: grid; gap: 14px; margin: 0; }
+.tc-editorial .ed-product-label { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--cx-ink, inherit); }
 
 /* Serviços overview: large linked cards */
 .tc-editorial .ed-services-hero { padding: clamp(72px, 9vw, 120px) 0 clamp(36px, 4vw, 56px); background: var(--cx-paper); }

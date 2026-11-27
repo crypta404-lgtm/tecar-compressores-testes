@@ -17,9 +17,11 @@ function Page(){return <PageFrame>
 <EdSection>
  <EdHead side title="Equipamentos disponíveis para locação" text="A disponibilidade varia conforme potência, pressão e configuração. Consulte a equipe para dimensionar o conjunto adequado."/>
  <div className="ed-products">
-  <figure><img src="/assets/unique/official/rental-a-v2.webp" alt="Compressor industrial disponível no catálogo de locação TecAr" loading="lazy"/></figure>
-  <figure><img src="/assets/unique/official/rental-compressor-v2.webp" alt="Compressor de pistão do catálogo de locação TecAr" loading="lazy"/></figure>
-  <figure><img src="/assets/unique/official/rental-b-v2.webp" alt="Conjunto industrial de compressão do catálogo TecAr" loading="lazy"/></figure>
+  {[
+   {src:"/assets/unique/official/rental-a-v2.webp",alt:"Compressor de parafuso Ingersoll Rand disponível para locação na TecAr",label:"Compressor"},
+   {src:"/assets/unique/official/rental-compressor-v2.webp",alt:"Compressor de pistão montado sobre reservatório de ar disponível para locação",label:"Reservatório"},
+   {src:"/assets/corporate/dryer-refrigerated-v2.webp",alt:"Secador de ar comprimido refrigerado disponível para locação",label:"Secador"},
+  ].map(p=><div className="ed-product" key={p.label}><figure><img src={p.src} alt={p.alt} loading="lazy"/></figure><p className="ed-product-label">{p.label}</p></div>)}
  </div>
 </EdSection>
 <EdSection tone="paper">
