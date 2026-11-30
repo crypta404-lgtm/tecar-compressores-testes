@@ -19,7 +19,7 @@ Logo and functional icons are explicitly exempt from the no-reuse rule.
 - /assets/unique/official/rental-b.webp: https://assets.zyrosite.com/YZ9EgGEK8zh4Pjl4/fffd-TFcW9rZhCczjjo02.png
 - /assets/unique/official/rental-c.webp: https://assets.zyrosite.com/YZ9EgGEK8zh4Pjl4/gfffhg-vyEdSRhfWufKe1j6.png
 - /assets/unique/official/safety-b.webp: https://assets.zyrosite.com/YZ9EgGEK8zh4Pjl4/whatsapp-image-2026-01-23-at-15.40.53-4e2xTWgNqUWrZvTl.jpeg
-- /assets/unique/official/safety-d.webp: https://assets.zyrosite.com/YZ9EgGEK8zh4Pjl4/whatsapp-image-2026-02-27-at-11.51.52-2-hRl0p0H1EG88DzUD.jpeg
+- /assets/unique/official/safety-d-v2.webp (placa de empresa terceira removida da foto): https://assets.zyrosite.com/YZ9EgGEK8zh4Pjl4/whatsapp-image-2026-02-27-at-11.51.52-2-hRl0p0H1EG88DzUD.jpeg
 Source pages: https://www.tecarcompressores.com.br/locacao and https://www.tecarcompressores.com.br/safety-air
 
 ## Generated assets

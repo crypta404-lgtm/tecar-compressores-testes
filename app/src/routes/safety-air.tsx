@@ -7,9 +7,9 @@ import { SafetyAir3D, preloadSafetyAir3D } from "@/components/safety-air-3d/safe
 
 // start downloading the 3D chunk while the page (and the opening screen) loads
 preloadSafetyAir3D();
-export const Route=createFileRoute("/safety-air")({head:()=>pageMeta("/safety-air","Safety Air | TecAr","Safety Air TecAr, solução modular para organização e proteção de instalações de ar comprimido em ambientes industriais críticos.","/assets/v2/safety-air.jpg"),component:Page});
-function Page(){return <PageFrame><PageHero kicker="SAFETY AIR" title="Liberdade para o layout industrial." text="Uma solução modular para organizar, proteger e instalar o sistema de ar comprimido sem depender da construção civil tradicional." image="/assets/v2/safety-air.jpg"><a href="https://wa.me/5541996441330?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TecAr." target="_blank" rel="noopener noreferrer" className="v2-primary">Solicitar estudo</a></PageHero>
-<section className="v2-section sa3d-section" id="modelo-3d"><div className="v2-container"><div className="sa3d-head"><div><span className="v2-kicker">EXPLORE EM 3D</span><h2>Veja o Safety Air por dentro.</h2></div></div><SafetyAir3D fallback="/assets/unique/official/safety-d.webp"/></div></section>
+export const Route=createFileRoute("/safety-air")({head:()=>pageMeta("/safety-air","Safety Air | TecAr","Safety Air TecAr, solução modular para organização e proteção de instalações de ar comprimido em ambientes industriais críticos.","/assets/v2/safety-air-v2.jpg"),component:Page});
+function Page(){return <PageFrame><PageHero kicker="SAFETY AIR" title="Liberdade para o layout industrial." text="Uma solução modular para organizar, proteger e instalar o sistema de ar comprimido sem depender da construção civil tradicional." image="/assets/v2/safety-air-v2.jpg"><a href="https://wa.me/5541996441330?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TecAr." target="_blank" rel="noopener noreferrer" className="v2-primary">Solicitar estudo</a></PageHero>
+<section className="v2-section sa3d-section" id="modelo-3d"><div className="v2-container"><div className="sa3d-head"><div><span className="v2-kicker">EXPLORE EM 3D</span><h2>Veja o Safety Air por dentro.</h2></div></div><SafetyAir3D fallback="/assets/unique/official/safety-d-v2.webp"/></div></section>
 <EdSection>
  <span className="v2-kicker">O QUE É O SAFETY AIR</span>
  <EdStatement>O Safety Air foi desenvolvido para criar uma estrutura dedicada ao sistema de ar comprimido, com foco em proteção, ventilação, organização e mobilidade da instalação.</EdStatement>
@@ -20,7 +20,7 @@ function Page(){return <PageFrame><PageHero kicker="SAFETY AIR" title="Liberdade
   {icon:Truck,title:"Mobilidade",text:"Alternativa à construção fixa quando flexibilidade de layout é importante."},
  ]}/>
 </EdSection>
-<EdSection tone="paper"><EdSplit image="/assets/unique/official/safety-d.webp" alt="Safety Air TecAr">
+<EdSection tone="paper"><EdSplit image="/assets/unique/official/safety-d-v2.webp" alt="Safety Air TecAr">
  <span className="v2-kicker">APLICAÇÃO</span><h2>Pensado para ambientes exigentes</h2>
  <h3>Portos, cooperativas e plantas industriais</h3><p>Ambientes com poeira, calor, partículas e necessidade de reorganização frequente da planta podem exigir uma solução dedicada para proteger a geração de ar.</p>
  <h3>Dimensões disponíveis</h3><p>As dimensões e a configuração devem ser definidas conforme equipamentos, ventilação, circulação e espaço do local.</p>
