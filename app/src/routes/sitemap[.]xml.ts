@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ARTICLES } from "@/content/blog";
 
-const ROUTES = ["/", "/empresa", "/produtos", "/compressores", "/secadores", "/linhas-de-ar", "/acessorios", "/safety-air", "/servicos", "/diagnostico", "/manutencao", "/engenharia", "/locacao", "/tecar-connect", "/trabalhe-conosco"];
+const ROUTES = ["/", "/empresa", "/produtos", "/compressores", "/secadores", "/linhas-de-ar", "/acessorios", "/safety-air", "/servicos", "/diagnostico", "/manutencao", "/engenharia", "/locacao", "/tecar-connect", "/trabalhe-conosco", "/blog", ...ARTICLES.map((a) => `/${a.slug}`)];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

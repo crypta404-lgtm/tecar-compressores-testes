@@ -1664,3 +1664,71 @@ html.tc-splash-off .tc-splash { display: none; }
    product shot blends into it */
 .tc-editorial .v2-pagehero-glass.is-cutout::before { width: 50%; background: radial-gradient(120% 80% at 62% 42%, var(--cx-red-light) 0%, var(--cx-red) 46%, var(--cx-red-deep) 100%); clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }
 .tc-editorial .v2-pagehero-glass.is-cutout .v2-pagehero-media img[src*="tecar-connect"] { filter: none; animation: none; background: transparent; }
+
+/* ==========================================================================
+ * Blog (/blog e artigos). Mesma linguagem da página A TecAr: texto, linhas
+ * finas e cantos retos. Prefixo bl-*.
+ * ========================================================================== */
+.tc-editorial .bl-head { background: var(--cx-white); padding-top: clamp(48px, 6vw, 96px); padding-bottom: clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--cx-ink); }
+.tc-editorial .bl-head h1 { margin: 0; max-width: 20ch; font: 500 clamp(36px, 5vw, 72px)/1.05 var(--tc-font); letter-spacing: -.04em; color: var(--cx-ink); text-transform: none; }
+.tc-editorial .bl-head p { margin: 24px 0 0; max-width: 68ch; font-size: 18px; line-height: 1.7; color: var(--cx-steel); }
+.tc-editorial .bl-head nav { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; }
+.tc-editorial .bl-head nav a { color: var(--cx-ink); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--cx-red); padding-bottom: 3px; }
+.tc-editorial .bl-head-article h1 { max-width: 24ch; font-size: clamp(32px, 4.2vw, 58px); }
+.tc-editorial .bl-head-article .v2-kicker { margin-bottom: 16px; }
+.tc-editorial .bl-head-article nav { margin: 0 0 24px; font-size: 14px; color: var(--cx-mute); }
+.tc-editorial .bl-byline { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 28px; font-size: 14px; color: var(--cx-mute); }
+
+.tc-editorial .bl-section { background: var(--cx-white); padding-block: clamp(48px, 6vw, 88px); }
+.tc-editorial .bl-news { background: var(--cx-paper); }
+.tc-editorial .bl-section > .v2-container > .v2-kicker { margin-bottom: 14px; }
+.tc-editorial .bl-section > .v2-container > h2 { margin: 0 0 clamp(24px, 3vw, 40px); font-size: clamp(28px, 3vw, 42px); }
+.tc-editorial .bl-list { margin: 0; padding: 0; list-style: none; }
+.tc-editorial .bl-list > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px 40px; padding-block: 28px; border-top: 1px solid var(--cx-line); scroll-margin-top: 96px; }
+.tc-editorial .bl-meta { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--cx-mute); }
+.tc-editorial .bl-meta span:first-child { color: var(--cx-ink); font-weight: 600; }
+.tc-editorial .bl-list h3 { margin: 0; max-width: 40ch; font-size: clamp(20px, 2vw, 27px); line-height: 1.25; }
+.tc-editorial .bl-list h3 a { color: var(--cx-ink); text-decoration: none; }
+.tc-editorial .bl-list h3 a:hover { text-decoration: underline; text-decoration-color: var(--cx-red); text-underline-offset: 4px; }
+.tc-editorial .bl-list p { margin: 12px 0 0; max-width: 72ch; font-size: 16px; line-height: 1.7; color: var(--cx-steel); }
+.tc-editorial .bl-list .bl-source { font-size: 14px; color: var(--cx-mute); }
+.tc-editorial .bl-source a { color: var(--cx-ink); }
+
+.tc-editorial .bl-layout { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.tc-editorial .bl-toc { position: sticky; top: 104px; font-size: 14px; line-height: 1.5; }
+.tc-editorial .bl-toc strong { display: block; margin-bottom: 12px; color: var(--cx-ink); }
+.tc-editorial .bl-toc ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tc-editorial .bl-toc a { color: var(--cx-steel); text-decoration: none; }
+.tc-editorial .bl-toc a:hover { color: var(--cx-ink); text-decoration: underline; }
+.tc-editorial .bl-prose { min-width: 0; max-width: 74ch; font-size: 18px; line-height: 1.75; color: var(--cx-ink); }
+.tc-editorial .bl-prose > :first-child { margin-top: 0; }
+.tc-editorial .bl-prose h2 { margin: 52px 0 16px; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; max-width: none; scroll-margin-top: 96px; }
+.tc-editorial .bl-prose h3 { margin: 32px 0 8px; font-size: 20px; line-height: 1.35; }
+.tc-editorial .bl-prose p { margin: 0 0 18px; font-size: inherit; line-height: inherit; color: inherit; }
+.tc-editorial .bl-prose :is(ul, ol) { margin: 0 0 22px; padding-left: 22px; }
+.tc-editorial .bl-prose ul { list-style: disc; }
+.tc-editorial .bl-prose ol { list-style: decimal; }
+.tc-editorial .bl-prose li { margin-bottom: 8px; padding-left: 4px; }
+.tc-editorial .bl-prose li::marker { color: var(--cx-red); }
+.tc-editorial .bl-prose a { color: var(--cx-ink); text-decoration: underline; text-decoration-color: var(--cx-red); text-underline-offset: 3px; }
+.tc-editorial .bl-prose .bl-note { margin: 0 0 24px; padding: 14px 0; border-block: 1px solid var(--cx-ink); font-weight: 500; }
+.tc-editorial .bl-table { margin: 8px 0 28px; }
+.tc-editorial .bl-table > div { overflow-x: auto; }
+.tc-editorial .bl-table table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.tc-editorial .bl-table :is(th, td) { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--cx-line); }
+.tc-editorial .bl-table th { border-bottom: 1px solid var(--cx-ink); font-weight: 600; }
+.tc-editorial .bl-table figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--cx-mute); }
+.tc-editorial .bl-prose .bl-sources { font-size: 15px; overflow-wrap: anywhere; }
+.tc-editorial .bl-prose .bl-related { margin: 40px 0 0; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .tc-editorial .bl-layout { grid-template-columns: minmax(0, 1fr); }
+  .tc-editorial .bl-toc { position: static; padding-bottom: 24px; border-bottom: 1px solid var(--cx-line); }
+}
+@media (max-width: 640px) {
+  .tc-editorial .bl-list > li { grid-template-columns: minmax(0, 1fr); }
+  .tc-editorial .bl-meta { flex-direction: row; flex-wrap: wrap; column-gap: 14px; }
+  .tc-editorial .bl-prose { font-size: 17px; }
+  .tc-editorial .bl-table table { min-width: 0; font-size: 13px; }
+  .tc-editorial .bl-table :is(th, td) { padding: 10px 8px 10px 0; overflow-wrap: break-word; hyphens: auto; }
+}

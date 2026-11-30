@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AEmpresaRouteImport } from './routes/a-empresa'
 import { Route as AcessoriosRouteImport } from './routes/acessorios'
 import { Route as BlogRouteImport } from './routes/blog'
@@ -29,11 +30,15 @@ import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TecarConnectRouteImport } from './routes/tecar-connect'
 import { Route as TrabalheConoscoRouteImport } from './routes/trabalhe-conosco'
-import { Route as VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRouteImport } from './routes/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AEmpresaRoute = AEmpresaRouteImport.update({
@@ -131,17 +136,10 @@ const TrabalheConoscoRoute = TrabalheConoscoRouteImport.update({
   path: '/trabalhe-conosco',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRoute =
-  VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRouteImport.update(
-    {
-      id: '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria',
-      path: '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria',
-      getParentRoute: () => rootRouteImport,
-    } as any,
-  )
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/a-empresa': typeof AEmpresaRoute
   '/acessorios': typeof AcessoriosRoute
   '/blog': typeof BlogRoute
@@ -161,10 +159,10 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tecar-connect': typeof TecarConnectRoute
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
-  '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria': typeof VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/a-empresa': typeof AEmpresaRoute
   '/acessorios': typeof AcessoriosRoute
   '/blog': typeof BlogRoute
@@ -184,11 +182,11 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tecar-connect': typeof TecarConnectRoute
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
-  '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria': typeof VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/a-empresa': typeof AEmpresaRoute
   '/acessorios': typeof AcessoriosRoute
   '/blog': typeof BlogRoute
@@ -208,12 +206,12 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tecar-connect': typeof TecarConnectRoute
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
-  '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria': typeof VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$slug'
     | '/a-empresa'
     | '/acessorios'
     | '/blog'
@@ -233,10 +231,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/tecar-connect'
     | '/trabalhe-conosco'
-    | '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$slug'
     | '/a-empresa'
     | '/acessorios'
     | '/blog'
@@ -256,10 +254,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/tecar-connect'
     | '/trabalhe-conosco'
-    | '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria'
   id:
     | '__root__'
     | '/'
+    | '/$slug'
     | '/a-empresa'
     | '/acessorios'
     | '/blog'
@@ -279,11 +277,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/tecar-connect'
     | '/trabalhe-conosco'
-    | '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SlugRoute: typeof SlugRoute
   AEmpresaRoute: typeof AEmpresaRoute
   AcessoriosRoute: typeof AcessoriosRoute
   BlogRoute: typeof BlogRoute
@@ -303,7 +301,6 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TecarConnectRoute: typeof TecarConnectRoute
   TrabalheConoscoRoute: typeof TrabalheConoscoRoute
-  VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRoute: typeof VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -313,6 +310,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/a-empresa': {
@@ -448,18 +452,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrabalheConoscoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria': {
-      id: '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria'
-      path: '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria'
-      fullPath: '/vazamentos-de-ar-comprimido-como-identificar-medir-e-eliminar-prejuizos-na-sua-industria'
-      preLoaderRoute: typeof VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SlugRoute: SlugRoute,
   AEmpresaRoute: AEmpresaRoute,
   AcessoriosRoute: AcessoriosRoute,
   BlogRoute: BlogRoute,
@@ -479,8 +477,6 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TecarConnectRoute: TecarConnectRoute,
   TrabalheConoscoRoute: TrabalheConoscoRoute,
-  VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRoute:
-    VazamentosDeArComprimidoComoIdentificarMedirEEliminarPrejuizosNaSuaIndustriaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

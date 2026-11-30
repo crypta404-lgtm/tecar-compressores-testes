@@ -69,13 +69,14 @@ export function SiteHeader() {
           <button type="button" data-active={servicesActive || undefined} aria-expanded={openMenu === "services"} aria-controls="tc-services" onClick={() => setOpenMenu(openMenu === "services" ? null : "services")}>Serviços <ChevronDown size={14} aria-hidden="true" /></button>
           {openMenu === "services" && <div className="tc-dropdown" id="tc-services"><Link to="/servicos" onClick={() => setOpenMenu(null)}>Todos os serviços<ArrowUpRight size={15} aria-hidden="true" /></Link>{serviceLinks.map(([to, label]) => <Link key={to} to={to} onClick={() => setOpenMenu(null)}>{label}<ArrowUpRight size={15} aria-hidden="true" /></Link>)}</div>}
         </div>
+        <Link to="/blog" activeProps={{ "data-active": "true" }}>Blog</Link>
 
       </nav>
       <WhatsAppLink href="https://wa.me/5541996441330?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TecAr." className="tc-header-contact">Fale com a TecAr <span><ArrowUpRight size={20} aria-hidden="true" /></span></WhatsAppLink>
       <button ref={mobileToggleRef} className="tc-menu-toggle" type="button" aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={mobileOpen} aria-controls="tc-mobile-nav" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
     </div>
     {mobileOpen && <nav className="tc-mobile-nav" id="tc-mobile-nav" aria-label="Navegação móvel" onClick={(event) => { if ((event.target as HTMLElement).closest("a")) setMobileOpen(false); }}>
-      <div className="tc-mobile-top"><Link to="/diagnostico">Diagnósticos</Link><Link to="/">Início</Link><Link to="/empresa">A TecAr</Link></div>
+      <div className="tc-mobile-top"><Link to="/diagnostico">Diagnósticos</Link><Link to="/">Início</Link><Link to="/empresa">A TecAr</Link><Link to="/blog">Blog</Link></div>
       <div className="tc-mobile-columns"><div><strong>Produtos</strong>{productLinks.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</div><div><strong>Serviços</strong><Link to="/servicos">Visão geral</Link>{serviceLinks.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</div></div>
       <div className="tc-mobile-bottom"><WhatsAppLink href="https://wa.me/5541996441330">Falar pelo WhatsApp <ArrowUpRight size={18} aria-hidden="true" /></WhatsAppLink><Link to="/trabalhe-conosco">Trabalhe conosco</Link></div>
     </nav>}
@@ -87,7 +88,7 @@ export function SiteFooter(){
     <div className="v2-container v2-footer-grid">
       <div className="v2-footer-brand"><img src="/assets/tecar/logo-cropped.png" alt="TecAr Compressores"/><p>Ar comprimido industrial: equipamentos, assistência, engenharia e locação.</p></div>
       <div><h4>Curitiba</h4><p>R. das Carmelitas, 1935<br/>Boqueirão, Curitiba PR</p><a href="tel:+554133769966">(41) 3376-9966</a><a href="mailto:tecarindustrial@tecarcompressores.com.br">tecarindustrial@tecarcompressores.com.br</a></div>
-      <div className="v2-footer-quick"><h4>Acesso rápido</h4><Link to="/diagnostico">Diagnóstico</Link><Link to="/manutencao">Manutenção</Link><Link to="/locacao">Locação</Link><Link to="/engenharia">Engenharia</Link><Link to="/tecar-connect">Monitoramento</Link><Link to="/trabalhe-conosco">Trabalhe conosco</Link></div>
+      <div className="v2-footer-quick"><h4>Acesso rápido</h4><Link to="/diagnostico">Diagnóstico</Link><Link to="/manutencao">Manutenção</Link><Link to="/locacao">Locação</Link><Link to="/engenharia">Engenharia</Link><Link to="/tecar-connect">Monitoramento</Link><Link to="/blog">Blog</Link><Link to="/trabalhe-conosco">Trabalhe conosco</Link></div>
     </div>
 
     <div className="v2-container v2-footer-bottom"><span>© {new Date().getFullYear()} TecAr Compressores</span><span>Assistência e revenda autorizada Ingersoll Rand desde 1999.</span></div>
