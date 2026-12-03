@@ -9,7 +9,11 @@ export type Block =
   | { ul: string[] }
   | { ol: string[] }
   | { table: { head: string[]; rows: string[][]; caption?: string } }
+  | { img: Picture }
+  | { chart: "leak-cost" }
   | { note: string };
+
+export type Picture = { src: string; alt: string; caption?: string };
 
 export type Source = { label: string; url?: string };
 
@@ -21,6 +25,7 @@ export type Article = {
   /** meta description */
   description: string;
   category: string;
+  cover: Picture;
   /** ISO date, yyyy-mm-dd */
   date: string;
   updated?: string;
@@ -35,6 +40,7 @@ export type NewsItem = {
   date: string;
   /** the source only states month and year */
   monthOnly?: boolean;
+  image: Picture;
   title: string;
   text: string[];
   source: Required<Source>;

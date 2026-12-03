@@ -2,7 +2,7 @@ import { engenharia, manutencao, nr13 } from "./guias";
 import { curiosidades, escolherCompressor, vazamentos } from "./originais";
 import type { Article, NewsItem } from "./types";
 
-export type { Article, Block, NewsItem, Source } from "./types";
+export type { Article, Block, NewsItem, Picture, Source } from "./types";
 
 /** Display order on /blog: main guides first. */
 export const ARTICLES: Article[] = [manutencao, engenharia, vazamentos, nr13, escolherCompressor, curiosidades];
@@ -13,6 +13,7 @@ export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug
 export const NEWS: NewsItem[] = [
   {
     id: "bandeira-verde-dezembro-2026",
+    image: { src: "/assets/unique/generated/rental-hero.webp", alt: "Compressor industrial em um galpão" },
     date: "2026-11-27",
     title: "Energia: Aneel mantém bandeira verde em dezembro",
     text: [
@@ -23,6 +24,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "nr13-tanques-julho-2026",
+    image: { src: "/assets/v2/free-port.jpg", alt: "Tanques de armazenamento em uma área portuária" },
     date: "2026-07-04",
     title: "NR-13: item sobre tanques metálicos de armazenamento passa a valer",
     text: [
@@ -33,6 +35,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "ingersoll-rand-garrett-isento-de-oleo-2026",
+    image: { src: "/assets/v2/nirvana.jpg", alt: "Compressor Ingersoll Rand", caption: "Imagem de arquivo de um compressor Ingersoll Rand. Não mostra a tecnologia anunciada." },
     date: "2026-05-12",
     title: "Ingersoll Rand e Garrett anunciam parceria em tecnologia de ar isento de óleo",
     text: [
@@ -43,6 +46,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "compressed-air-challenge-vazamentos-2026",
+    image: { src: "/assets/unique/generated/diagnostic-hero.webp", alt: "Instrumento de medição ao lado de um compressor" },
     date: "2026-05-01",
     monthOnly: true,
     title: "Compressed Air Challenge atualiza material técnico sobre vazamentos",

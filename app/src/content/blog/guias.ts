@@ -7,6 +7,7 @@ export const manutencao: Article = {
   description: "Como funciona a manutenção de compressor de ar comprimido: preventiva, corretiva e preditiva, itens de inspeção, sinais de alerta e quando chamar assistência técnica.",
   category: "Manutenção",
   date: "2026-11-30",
+  cover: { src: "/assets/unique/generated/maintenance-hero.webp", alt: "Técnico fazendo manutenção em um compressor de ar industrial" },
   body: [
     { p: "Em muitas fábricas, o compressor só recebe atenção quando para. Nesse momento a linha já está parada, a peça pode não estar disponível e a decisão é tomada com pressa. A manutenção de compressor de ar comprimido existe para evitar exatamente essa situação: ela mantém o equipamento disponível, protege o investimento e impede que o consumo de energia suba sem ninguém perceber." },
     { p: "Este guia explica os tipos de manutenção, o que costuma entrar em uma inspeção, os sinais de que algo está errado e como organizar um plano que faça sentido para a sua operação." },
@@ -41,6 +42,7 @@ export const manutencao: Article = {
         ["Controlador", "Alarmes registrados, horas de carga e alívio e histórico de falhas"],
       ],
     } },
+    { img: { src: "/assets/unique/generated/service-maintenance.webp", alt: "Aperto com torquímetro durante a manutenção de um conjunto industrial" } },
     { h2: "Sinais de que o compressor precisa de atendimento" },
     { ul: [
       "Temperatura de operação subindo ou desarmes repetidos.",
@@ -87,6 +89,7 @@ export const engenharia: Article = {
   description: "O que avaliar ao contratar uma empresa de engenharia de ar comprimido para operações de grande escala: medição, dimensionamento, rede, casa de máquinas, redundância e controle.",
   category: "Engenharia",
   date: "2026-11-30",
+  cover: { src: "/assets/unique/generated/company-hero.webp", alt: "Plantas de projeto sobre a mesa com a casa de máquinas ao fundo" },
   body: [
     { p: "Quanto maior a planta, mais caro fica errar no ar comprimido. Vários compressores operando juntos, redes com centenas de metros, turnos diferentes e processos com exigências distintas formam um sistema em que uma decisão isolada afeta todo o resto. É nesse cenário que a engenharia de ar comprimido deixa de ser a escolha de uma máquina e passa a ser um projeto." },
     { p: "Este texto mostra as etapas que um projeto de grande porte precisa cobrir e as perguntas que vale fazer antes de contratar uma empresa de engenharia de ar comprimido." },
@@ -104,6 +107,7 @@ export const engenharia: Article = {
     { p: "Os critérios de seleção de cada máquina estão no guia [como escolher o compressor de parafuso](/como-escolher-o-compressor-de-ar-de-parafuso-ideal-para-sua-industria)." },
     { h2: "3. Planejar redundância e continuidade" },
     { p: "Em operações contínuas, a pergunta central é: o que acontece quando o maior compressor para? A resposta pode ser uma unidade reserva, a divisão da capacidade entre máquinas, um plano de locação de emergência ou uma combinação deles. O critério conhecido como N+1 mantém uma unidade além do necessário para atender à demanda. Secadores e filtros precisam do mesmo raciocínio, para não virarem o ponto único de falha." },
+    { img: { src: "/assets/unique/generated/catalog-hero.webp", alt: "Casa de máquinas com compressores, reservatórios e tubulação" } },
     { h2: "4. Definir a qualidade do ar por aplicação" },
     { p: "A norma ISO 8573-1 define classes de pureza para partículas, água e óleo. Nem todo ponto da fábrica precisa da mesma classe. Tratar todo o ar pela exigência mais rigorosa pode gerar custo desnecessário, e tratar de menos pode comprometer o produto. O projeto define a classe de cada aplicação e escolhe [secadores](/secadores) e filtros a partir disso." },
     { h2: "5. Projetar a rede de distribuição" },
@@ -115,6 +119,7 @@ export const engenharia: Article = {
       "Escolha de material considerando corrosão, estanqueidade e facilidade de ampliação.",
     ] },
     { p: "Conheça as opções de [linhas de ar comprimido](/linhas-de-ar)." },
+    { img: { src: "/assets/unique/generated/home-treatment.webp", alt: "Secador de ar comprimido ligado à rede" } },
     { h2: "6. Cuidar da casa de máquinas" },
     { p: "Compressores geram calor. Sem entrada e saída de ar bem planejadas, a temperatura da sala sobe e aparecem desarmes, desgaste e perda de desempenho. O projeto considera ventilação, exaustão, espaço para manutenção, drenagem do condensado, alimentação elétrica e o caminho para retirar um equipamento no futuro. Quando não há espaço ou interesse em obra civil, uma estrutura modular como o [Safety Air](/safety-air) pode ser avaliada." },
     { h2: "7. Controlar o sistema como um conjunto" },
@@ -147,6 +152,7 @@ export const nr13: Article = {
   description: "Entenda pelo texto da NR-13 quando um reservatório de ar comprimido se enquadra na norma, como é feita a categorização e quais são os prazos máximos de inspeção periódica.",
   category: "Segurança e NR-13",
   date: "2026-11-30",
+  cover: { src: "/assets/unique/generated/home-analysis.webp", alt: "Manômetro ligado a uma conexão de ar comprimido" },
   body: [
     { p: "O reservatório de ar comprimido, também chamado de pulmão, armazena energia sob pressão. Por isso muitos deles precisam atender à NR-13, a norma regulamentadora do Ministério do Trabalho e Emprego para caldeiras, vasos de pressão, tubulações e tanques metálicos de armazenamento." },
     { note: "Este artigo é um resumo informativo. O enquadramento, a categoria e os prazos do seu equipamento precisam ser confirmados no texto oficial vigente da norma por um Profissional Legalmente Habilitado (PLH)." },
