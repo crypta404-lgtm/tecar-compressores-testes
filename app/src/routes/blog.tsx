@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageFrame, ContactBand } from "@/components/site-v2";
 import { StructuredData } from "@/components/StructuredData";
-import { formatDate, LeakChart, Photo, SERIF_LINK, Story } from "@/components/blog";
+import { formatDate, Photo, SERIF_LINK, Story } from "@/components/blog";
 import { ARTICLES, NEWS } from "@/content/blog";
 import { pageMeta, SITE_ORIGIN } from "@/lib/page-meta";
 
@@ -11,7 +11,6 @@ const DESCRIPTION = "Guias e notícias sobre ar comprimido industrial: manutenç
 /* Newest date among everything published, so the masthead never goes stale by hand. */
 const UPDATED = [...ARTICLES.map((a) => a.updated ?? a.date), ...NEWS.map((n) => n.date)].sort().at(-1) as string;
 const [LEAD, SECOND, THIRD, ...MORE] = ARTICLES;
-const LEAKS = ARTICLES.find((a) => a.slug.startsWith("vazamentos"));
 
 const JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
@@ -38,26 +37,21 @@ function Page() {
       <header className="jr-mast"><div className="v2-container">
         <div className="jr-mast-line"><span>Curitiba, Paraná</span><span>Atualizado em <time dateTime={UPDATED}>{formatDate(UPDATED)}</time></span></div>
         <h1><span>Blog TecAr</span> <small>Engenharia, manutenção e notícias de ar comprimido</small></h1>
-        <nav aria-label="Seções do blog"><a href="#destaques">Destaques</a><a href="#numeros">Em números</a><a href="#guias">Guias</a><a href="#noticias">Notícias do setor</a></nav>
+        <nav aria-label="Seções do blog"><a href="#destaques">Destaques</a><a href="#guias">Guias</a><a href="#noticias">Notícias do setor</a></nav>
       </div></header>
 
-      <section className="jr-band" id="destaques" aria-label="Destaques"><div className="v2-container jr-front">
-        <div className="jr-front-lead"><Story article={LEAD} size="lead" /></div>
-        <div className="jr-front-mid"><Story article={SECOND} size="medium" summary={false} /><Story article={THIRD} size="medium" summary={false} /></div>
-        <aside className="jr-front-rail">
-          <h2 className="jr-label">Últimas notícias</h2>
-          <ol>{NEWS.map((n) => <li key={n.id}><time dateTime={n.monthOnly ? n.date.slice(0, 7) : n.date}>{formatDate(n.date, n.monthOnly)}</time><a href={"#" + n.id}>{n.title}</a></li>)}</ol>
-        </aside>
-      </div></section>
-
-      <section className="jr-band jr-tint" id="numeros"><div className="v2-container jr-numbers">
-        <div>
-          <h2 className="jr-label">Em números</h2>
-          <p className="jr-big">Quanto custa um furo na rede de ar comprimido</p>
-          <p>A perda cresce com o quadrado do diâmetro: dobrar o furo multiplica o desperdício por cerca de quatro.</p>
-          {LEAKS && <Link to="/$slug" params={{ slug: LEAKS.slug }} className="jr-more">Ler o guia sobre vazamentos</Link>}
+      <section className="jr-band" id="destaques" aria-label="Destaques"><div className="v2-container">
+        <div className="jr-top">
+          <Story article={LEAD} size="lead" />
+          <aside className="jr-rail">
+            <h2 className="jr-label">Últimas notícias</h2>
+            <ol>{NEWS.map((n) => <li key={n.id}><a href={"#" + n.id}>
+              <img src={n.image.src} alt="" loading="lazy" />
+              <span><time dateTime={n.monthOnly ? n.date.slice(0, 7) : n.date}>{formatDate(n.date, n.monthOnly)}</time><strong>{n.title}</strong></span>
+            </a></li>)}</ol>
+          </aside>
         </div>
-        <LeakChart />
+        <div className="jr-pair">{[SECOND, THIRD].map((a) => <Story key={a.slug} article={a} size="medium" />)}</div>
       </div></section>
 
       <section className="jr-band" id="guias"><div className="v2-container">
