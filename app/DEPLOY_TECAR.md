@@ -14,9 +14,18 @@ Domínio canônico: https://www.tecarcompressores.com.br
     bun run build
 
 ## Primeiro deploy no Cloudflare
-Autentique a conta corporativa no Wrangler e use:
+As páginas são pré-renderizadas no build e servidas como arquivos estáticos.
+O Worker (`src/server.ts`) só atende robots.txt, sitemap.xml, redirects antigos e 404.
+Os cabeçalhos de segurança das páginas estáticas ficam em `public/_headers`.
 
-    npx wrangler deploy --config wrangler.tecar.jsonc
+Autentique a conta corporativa no Wrangler (`npx wrangler login`) e use:
+
+    bun run deploy
+
+Ou conecte o repositório em Workers & Pages → Workers Builds:
+- Diretório raiz: `app`
+- Comando de build: `bun run build`
+- Comando de deploy: `npx wrangler deploy`
 
 ## Troca do domínio
 No Cloudflare Worker, adicionar os custom domains:

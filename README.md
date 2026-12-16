@@ -2,8 +2,7 @@
 
 Cópia independente do site público, baseada no commit a756b08.
 
-- Site de testes: https://tecar-compressores-testes.vercel.app
-- Projeto Vercel: tecar-compressores-testes (cry-pta)
+- Hospedagem: Cloudflare Workers (veja app/DEPLOY_TECAR.md)
 - Branch de produção: main
 - Aplicação: app/
 
@@ -17,8 +16,8 @@ As credenciais e os vínculos locais de publicação não são versionados.
 
 ## Imagens e cache
 
-Tudo em `app/public/assets/` é servido pela Vercel com `Cache-Control: public, max-age=31536000, immutable`
-(regra do build para a pasta `/assets/`). O navegador e a CDN guardam esses arquivos por um ano sem revalidar.
+Tudo em `app/public/assets/` é servido com `Cache-Control: public, max-age=31536000, immutable`
+(regra em `app/public/_headers`). O navegador e a CDN guardam esses arquivos por um ano sem revalidar.
 
 Nunca sobrescreva uma imagem já publicada com o mesmo nome: crie um arquivo novo (ex.: `-v2`, `-v3`) e
 atualize as referências. Senão quem já visitou o site continua vendo a versão antiga.

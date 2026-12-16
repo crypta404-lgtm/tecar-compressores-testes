@@ -1,13 +1,12 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tecar-compressores",
-  "main": "dist/server/server.js",
-  "compatibility_date": "2026-09-14",
+  "compatibility_date": "2026-12-15",
   "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+  "upload_source_maps": true,
   "assets": {
-    "directory": "./dist/client",
-    "binding": "ASSETS",
-    "not_found_handling": "none"
+    "html_handling": "drop-trailing-slash"
   },
   "observability": {
     "enabled": true

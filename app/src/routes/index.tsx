@@ -20,7 +20,8 @@ const services = [
   { to: "/tecar-connect", number: "04", title: "TecAr Connect", text: "Monitoramento remoto de parâmetros e alarmes. Informação para agir.", image: "/assets/ilustracoes/service-monitoring.webp" },
 ] as const;
 
-const yearsActive = new Date().getFullYear() - 1999;
+// Calculado na renderização: fora de uma requisição, o runtime da Cloudflare não tem a data real.
+const yearsActive = () => new Date().getFullYear() - 1999;
 
 function ServiceShowcase() {
   const [active, setActive] = useState(0);
@@ -47,7 +48,7 @@ function Home() {
 
     <section className="cx-facts" aria-label="A TecAr em números">
       <div className="v2-container cx-facts-grid">
-        <div><strong><CountUp value={yearsActive} /> anos</strong><span>Ao lado da indústria, desde 1999</span></div>
+        <div><strong><CountUp value={yearsActive()} /> anos</strong><span>Ao lado da indústria, desde 1999</span></div>
         <div><strong><CountUp value={500} suffix="+" /></strong><span>Clientes atendidos</span></div>
         <div><strong>Paraná</strong><span>Atendimento em todo o estado</span></div>
         <div><strong>Ingersoll Rand</strong><span>Assistência e revenda autorizada</span></div>
