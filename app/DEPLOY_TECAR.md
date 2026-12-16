@@ -2,6 +2,21 @@
 
 Domínio canônico: https://www.tecarcompressores.com.br
 
+## Sequência de publicação (ordem dos cliques)
+
+1. Criar a conta Cloudflare com um e-mail da TecAr e ativar 2FA.
+2. `npx wrangler login` (ou gerar um token restrito a este Worker).
+3. Em Workers & Pages → Workers Builds, conectar o repositório no branch `cloudflare`, diretório raiz `app`, build `bun run build`, deploy `npx wrangler deploy`.
+4. Publicar e abrir a URL `*.workers.dev`.
+5. Validar: `bun scripts/smoke.ts https://<a-url-workers.dev>` (precisa estar tudo verde).
+6. Só então promover: `cloudflare` vira o `main` e o Workers Builds passa a servir o `main`.
+7. Pedir à agência a exportação do DNS e o acesso ao Registro.br (mensagem pronta no documento de contexto).
+8. Recriar na Cloudflare todos os registros, com atenção a MX, SPF, DKIM e DMARC, e conferir um a um contra a exportação.
+9. Trocar os nameservers no Registro.br e esperar propagar.
+10. Ligar os domínios no Worker (www principal, sem-www redirecionando), pôr `"workers_dev": false`, e rodar o smoke de novo contra o domínio oficial.
+11. Conferir e-mail enviando e recebendo, HTTPS, sitemap, robots e os redirects.
+
+
 ## Antes da troca de DNS
 1. Salvar/exportar todos os registros DNS atuais.
 2. Não remover MX, SPF, DKIM ou DMARC usados pelos e-mails da TecAr.

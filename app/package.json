@@ -12,7 +12,8 @@
     "typecheck": "tsr generate && tsc --noEmit",
     "test": "bun test tests/*.test.ts",
     "deploy": "bun run build && wrangler deploy",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "smoke": "bun scripts/smoke.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",

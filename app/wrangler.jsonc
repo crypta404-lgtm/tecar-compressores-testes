@@ -5,6 +5,9 @@
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
   "upload_source_maps": true,
+  // Mantenha workers_dev true para testar em *.workers.dev. Troque para false quando o domínio oficial entrar.
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "html_handling": "drop-trailing-slash"
   },
