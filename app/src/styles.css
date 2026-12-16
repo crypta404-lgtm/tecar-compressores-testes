@@ -40,6 +40,18 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Paleta canônica da marca TecAr. Fonte única das cores — as famílias v2/cx/tc herdam daqui. */
+:root {
+  --brand-red: #d71920;
+  --brand-red-dark: #b9131a;
+  --brand-red-deep: #a9121a;
+  --brand-red-light: #ec3a40;
+  --brand-red-on-dark: #ff7a7e;
+  --brand-amber: #f2b705;
+  --brand-amber-deep: #8a6200;
+}
+
+
 /* Fonte Inter hospedada no próprio site. */
 /* cyrillic-ext */
 @font-face {

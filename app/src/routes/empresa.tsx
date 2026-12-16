@@ -3,6 +3,7 @@ import { Award, BadgeCheck, Gift, GraduationCap, HandHeart, History, Mail, MapPi
 import { PageFrame, PageHero, ContactBand, VideoEmbed } from "@/components/site-v2";
 import { CommunityGallery } from "@/components/community-gallery";
 import { pageMeta } from "@/lib/page-meta";
+import { waLink, brand } from "@/lib/brand";
 export const Route=createFileRoute("/empresa")({head:()=>pageMeta("/empresa","Empresa | TecAr Compressores","Conheça a TecAr Compressores, sua trajetória desde 1999, o Instituto Luiz Gonzaga e as ações sociais realizadas pela empresa.","/assets/v2/tecar-service.png"),component:Page});
 
 const VALUES=["Ética","Segurança","Qualidade técnica","Responsabilidade","Melhoria contínua","Compromisso com o cliente"];
@@ -29,11 +30,11 @@ const PILLARS=[
 ];
 
 const UNITS=[
- {city:"Curitiba",address:"R. das Carmelitas, 1935, Boqueirão, Curitiba PR",phone:"(41) 3376-9966",tel:"+554133769966",mail:"tecarindustrial@tecarcompressores.com.br"},
+ {city:"Curitiba",address:brand.contact.address,phone:brand.contact.phone,tel:brand.contact.phoneE164,mail:brand.contact.email},
 ];
 
 function Page(){return <PageFrame>
-<PageHero kicker="A TECAR" title="Experiência técnica construída desde 1999." text="A TecAr atua com soluções para ar comprimido, reunindo equipamentos, assistência, engenharia, locação e tecnologia para atender a indústria." image="/assets/ilustracoes/company-hero-v2.webp"><a href="https://wa.me/5541996441330?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TecAr." target="_blank" rel="noopener noreferrer" className="v2-primary">Falar com a TecAr</a></PageHero>
+<PageHero kicker="A TECAR" title="Experiência técnica construída desde 1999." text="A TecAr atua com soluções para ar comprimido, reunindo equipamentos, assistência, engenharia, locação e tecnologia para atender a indústria." image="/assets/ilustracoes/company-hero-v2.webp"><a href={waLink("Olá, vim pelo site da TecAr.")} target="_blank" rel="noopener noreferrer" className="v2-primary">Falar com a TecAr</a></PageHero>
 
 <section className="ab-section ab-intro"><div className="v2-container">
  <div className="ab-intro-copy"><h2>Compressores e competência.</h2><p>A empresa é assistência técnica e revendedora autorizada Ingersoll Rand desde 1999. A equipe técnica recebe capacitação e atualização para acompanhar equipamentos, ferramentas de diagnóstico e novas tecnologias.</p></div>

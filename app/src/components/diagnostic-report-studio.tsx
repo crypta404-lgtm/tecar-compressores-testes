@@ -10,6 +10,7 @@ import { explainPrelaudo, type ExplainedTopic } from "@/lib/prelaudo-explanation
 import { LEAK_TARGET_PERCENT, NETWORK_DROP_LIMIT_PERCENT, computePrelaudo, money, number, type Opportunity, type ReportId } from "@/lib/prelaudo-opportunities";
 import { CONTROLS, POWER_CLASSES, PRESSURE_CLASSES, customProfile, estimatedProfile, type Control, type FlowUnit, type PressureClass } from "@/lib/compressor-profiles";
 import { WhatsAppLink } from "@/components/site-v2";
+import { waLink, brand } from "@/lib/brand";
 
 type TabId = ReportId | "overview" | "savings" | "calc";
 type IndustryProfile = { label:string; focus:string; risks:string[]; measurements:string[] };
@@ -173,7 +174,7 @@ export function DiagnosticReportStudio({aside}:{aside?:ReactNode}={}){
     "Resultado preliminar baseado em dados informados e referências públicas. Requer validação em campo."
   ].join("\n"),[demandCfm,industry.label,model,opportunities,result,pdpMeasured,pdpRequired]);
 
-  const whatsapp="https://wa.me/5541996441330?text="+encodeURIComponent("Olá, gerei um pré-laudo no Diagnóstico TecAr 360.\n\n"+reportText);
+  const whatsapp=waLink("Olá, gerei um pré-laudo no Diagnóstico TecAr 360.\n\n"+reportText);
   const copyReport=async()=>{if(typeof navigator==="undefined"||!navigator.clipboard)return;await navigator.clipboard.writeText(reportText);setCopied(true);window.setTimeout(()=>setCopied(false),1800)};
 
   const topics=useMemo(()=>explainPrelaudo(result,{model,control,hours,loadPercent,demandCfm,supplyBar,pointBar,targetBar,pdpMeasured,pdpRequired}),[control,demandCfm,hours,loadPercent,model,pdpMeasured,pdpRequired,pointBar,result,supplyBar,targetBar]);
@@ -296,7 +297,7 @@ export function DiagnosticReportStudio({aside}:{aside?:ReactNode}={}){
       </div>
 
       <div className="v2-dx-print-detail">
-        <header className="pl-print-brand"><img src="/assets/tecar/logo-cropped.png" alt="TecAr Compressores"/><div><b>Pré-laudo TecAr 360</b><span>{industry.label} · gerado em tecarcompressores.com.br</span></div></header>
+        <header className="pl-print-brand"><img src={brand.logo.mark} alt="TecAr Compressores"/><div><b>Pré-laudo TecAr 360</b><span>{industry.label} · gerado em tecarcompressores.com.br</span></div></header>
         <section><h4>Visão geral</h4>{overviewCharts}</section>
         <section><h4>1 · Vazão e vazamentos</h4>
           <SimpleBars title="Ar disponível × ar usado" subtitle="cfm" rows={[{label:"Capacidade do compressor",value:model.flowCfm,display:number(model.flowCfm,0)+" cfm"},{label:"Demanda da planta",value:demandCfm,display:number(demandCfm,0)+" cfm",accent:demandCfm>model.flowCfm},{label:"Perdido em vazamentos",value:result.leakCfm,display:number(result.leakCfm,1)+" cfm",accent:true}]}/>

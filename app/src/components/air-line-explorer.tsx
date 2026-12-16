@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { waLink } from "@/lib/brand";
 
 /*
  * "Explore sua rede": the photo has four hotspots. Choosing one zooms into the
@@ -175,7 +176,7 @@ export function AirLineExplorer(){
   <p>{current.text}</p>
   <ol className="alm-parts">{current.parts.map((p,i)=><li key={p.name}><button type="button" aria-pressed={part===i+1} onClick={()=>setPart(part===i+1?0:i+1)}><i>{i+1}</i><span><b>{p.name}</b>{part===i+1&&<em>{p.role}</em>}</span></button></li>)}</ol>
   <details className="alm-checks"><summary>O que avaliar no projeto</summary><ul>{current.checks.map(check=><li key={check}>{check}</li>)}</ul></details>
-  <a className="tc-text-link" href={`https://wa.me/5541996441330?text=${encodeURIComponent('Olá, gostaria de avaliar '+current.label.toLowerCase()+' da minha rede de ar.')}`} target="_blank" rel="noopener noreferrer">Avaliar esta etapa com a TecAr ↗</a>
+  <a className="tc-text-link" href={waLink('Olá, gostaria de avaliar '+current.label.toLowerCase()+' da minha rede de ar.')} target="_blank" rel="noopener noreferrer">Avaliar esta etapa com a TecAr ↗</a>
  </>:<p>Selecione um dos quatro pontos. A imagem se aproxima e abre o manual daquela etapa, com cada peça e para que ela serve.</p>}
  <div className="v2-line-tabs">{steps.map((s,i)=><button key={s.id} type="button" aria-pressed={selected===i} aria-controls="air-line-manual" className={selected===i?"is-active":""} onClick={()=>setSelected(i)}>{i+1}. {s.label}</button>)}</div></div></div></div>
 }

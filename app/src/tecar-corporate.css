@@ -32,12 +32,12 @@
   --cx-stone-soft: #f1f0ec;
   --cx-paper: #f7f6f3;
   --cx-white: #ffffff;
-  --cx-red: #d71920;
-  --cx-red-deep: #a9121a;
-  --cx-red-light: #ec3a40;
+  --cx-red: var(--brand-red);
+  --cx-red-deep: var(--brand-red-deep);
+  --cx-red-light: var(--brand-red-light);
   /* Large dark areas use graphite grey, not black; red text on it needs the lighter tone (4.76:1). */
   --cx-surface-dark: #33373b;
-  --cx-red-on-dark: #ff7a7e;
+  --cx-red-on-dark: var(--brand-red-on-dark);
   /* Air path: red = untreated air, blue = treated air. */
   --cx-air: #4aa3ee;
 
@@ -713,7 +713,7 @@ html.tc-splash-off .tc-splash { display: none; }
 .tc-splash-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tc-splash-base path { fill: #ebedee; }
 .tc-splash-fill .tc-mark-ink { fill: #141414; }
-.tc-splash-fill .tc-mark-red { fill: #d71920; }
+.tc-splash-fill .tc-mark-red { fill: var(--brand-red); }
 .tc-splash-fill { clip-path: inset(100% 0 0 0); animation: tc-splash-fill 1.25s cubic-bezier(.45, 0, .2, 1) .2s forwards; }
 .tc-splash-name { margin: 0 0 clamp(36px, 8vh, 72px); font: 500 14px/1 var(--tc-font, "Inter Tight", Arial, sans-serif); letter-spacing: .08em; color: #3a3f43; animation: tc-splash-in .5s ease .15s both; }
 @keyframes tc-splash-fill { to { clip-path: inset(0 0 0 0); } }
@@ -748,16 +748,16 @@ html.tc-splash-off .tc-splash { display: none; }
 .v2-dx-warn-mark { fill: none; stroke: #1d1f21; stroke-width: 2.4; stroke-linecap: round; }
 
 .v2-dx-opportunities { display: grid; gap: 10px; margin-top: 22px; }
-.v2-dx-opportunity { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; background: #fff7d6; border-left: 4px solid #f2b705; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.v2-dx-opportunity span { display: block; font: 800 .62rem/1.3 var(--tc-font); letter-spacing: .08em; text-transform: uppercase; color: #8a6200; }
+.v2-dx-opportunity { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; background: #fff7d6; border-left: 4px solid var(--brand-amber); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.v2-dx-opportunity span { display: block; font: 800 .62rem/1.3 var(--tc-font); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-amber-deep); }
 .v2-dx-opportunity b { display: block; margin-top: 2px; font: 700 .9rem/1.35 var(--tc-font); color: var(--v2-ink); }
 .tc-editorial .v2-dx-opportunity p { margin: 4px 0 0; font-size: .78rem; line-height: 1.45; color: var(--cx-steel); }
 .v2-dx-opportunity strong { font: 700 1.25rem/1 var(--tc-font); color: var(--v2-ink); white-space: nowrap; }
 .v2-dx-opportunity strong small { font-size: .7rem; font-weight: 600; color: var(--v2-muted); }
 
-.v2-dx-total { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; margin-top: 18px; padding: 22px 24px; background: #fff4c2; border: 2px solid #f2b705; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.v2-dx-total { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; margin-top: 18px; padding: 22px 24px; background: #fff4c2; border: 2px solid var(--brand-amber); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .v2-dx-total .v2-dx-warn-icon { width: 56px; height: 56px; }
-.v2-dx-total span { font: 800 .7rem/1.3 var(--tc-font); letter-spacing: .1em; text-transform: uppercase; color: #8a6200; }
+.v2-dx-total span { font: 800 .7rem/1.3 var(--tc-font); letter-spacing: .1em; text-transform: uppercase; color: var(--brand-amber-deep); }
 .v2-dx-total strong { display: block; margin: 4px 0 8px; font: 700 clamp(2rem, 3.4vw, 2.8rem)/1 var(--tc-font); letter-spacing: -.03em; color: var(--v2-ink); }
 .v2-dx-total strong small { font-size: .9rem; font-weight: 600; color: var(--v2-muted); letter-spacing: 0; }
 .tc-editorial .v2-dx-total p { margin: 0; max-width: 60ch; font-size: .85rem; line-height: 1.5; color: var(--v2-ink); }
@@ -790,7 +790,7 @@ html.tc-splash-off .tc-splash { display: none; }
   .v2-dx-print-detail .v2-dx-opportunity, .v2-dx-print-detail .v2-dx-total { break-inside: avoid; }
   .v2-dx-print-detail .v2-dx-finding { margin-top: 10px; }
   .v2-dx-print-cta { margin: 12px 0 0; font: 700 10pt var(--tc-font); color: #222; }
-  .v2-dx-prelaudo-grid > div.is-saving b { color: #8a6200 !important; }
+  .v2-dx-prelaudo-grid > div.is-saving b { color: var(--brand-amber-deep) !important; }
   /* Watermark behind the text (it was painted on top and read as solid in PDF engines). */
   .v2-dx-prelaudo .v2-dx-print-watermark { z-index: 0 !important; opacity: 1 !important; } /* transparency is baked into PRINT_WATERMARK */
   .v2-dx-prelaudo > *:not(.v2-dx-print-watermark) { position: relative; z-index: 1; }
@@ -807,7 +807,7 @@ html.tc-splash-off .tc-splash { display: none; }
    efficiency meter, always with a text label. */
 .v2-dx-studio {
   --pl-useful: #c9cfd3;
-  --pl-unload: #d71920;
+  --pl-unload: var(--brand-red);
   --pl-leaks: #2f7bbf;
   --pl-pressure: #b07e00;
   --pl-good: #2f8f5b;
@@ -910,7 +910,7 @@ html.tc-splash-off .tc-splash { display: none; }
   .pl-summary > div { background: #fff !important; }
   .pl-summary span { color: #555 !important; }
   .pl-summary b { color: #222 !important; }
-  .pl-summary > div.is-saving b { color: #8a6200 !important; }
+  .pl-summary > div.is-saving b { color: var(--brand-amber-deep) !important; }
   .v2-dx-print-detail .pl-grid { grid-template-columns: 1.15fr 1fr; }
   /* the overview flows right after the summary instead of jumping to page 2 */
   .v2-dx-print-detail > section:first-child { break-inside: auto; }
@@ -920,7 +920,7 @@ html.tc-splash-off .tc-splash { display: none; }
 
 /* ============================================================ DIAGNÓSTICOS: "O QUE OBSERVAMOS" BESIDE THE PANEL (dark head) */
 .v2-dx-studio-head.has-aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); gap: clamp(24px, 4vw, 64px); align-items: end; }
-.v2-dx-observe > span { display: block; margin-bottom: 10px; font: 700 .65rem/1 var(--tc-font); letter-spacing: .14em; text-transform: uppercase; color: #ff7a7e; }
+.v2-dx-observe > span { display: block; margin-bottom: 10px; font: 700 .65rem/1 var(--tc-font); letter-spacing: .14em; text-transform: uppercase; color: var(--brand-red-on-dark); }
 .v2-dx-observe ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, .18); }
 .v2-dx-observe li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .18); }
 .v2-dx-observe li > b { font: 600 .7rem var(--tc-font); color: #9da2a6; font-variant-numeric: tabular-nums; }
@@ -938,7 +938,7 @@ html.tc-splash-off .tc-splash { display: none; }
 .pl-why { margin-bottom: 12px; }
 .pl-why > b { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font: 700 .72rem/1.3 var(--tc-font); letter-spacing: .06em; text-transform: uppercase; color: var(--pl-muted); }
 .tc-editorial .pl-why p { margin: 0 0 6px; max-width: 75ch; font-size: .86rem; line-height: 1.6; color: var(--pl-ink); }
-.pl-why-alert { padding: 12px 14px; background: #fff7d6; border-left: 4px solid #f2b705; }
+.pl-why-alert { padding: 12px 14px; background: #fff7d6; border-left: 4px solid var(--brand-amber); }
 .pl-why-alert > b { text-transform: none; letter-spacing: 0; font-size: .85rem; color: var(--pl-ink); }
 .pl-why-alert .v2-dx-warn-icon { width: 20px; height: 20px; }
 .pl-why-alert .v2-dx-formula { margin-top: 8px; }
@@ -1637,7 +1637,7 @@ html.tc-splash-off .tc-splash { display: none; }
 .tc-editorial .ab-awards-list .ab-year[data-text] { font-size: 13px; }
 
 /* Pré-laudo: savings label above the amount */
-.v2-dx-opportunity strong em { display: block; margin-bottom: 4px; font: 600 .62rem/1.3 var(--tc-font); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #8a6200; text-align: right; }
+.v2-dx-opportunity strong em { display: block; margin-bottom: 4px; font: 600 .62rem/1.3 var(--tc-font); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-amber-deep); text-align: right; }
 .v2-dx-opportunity strong { text-align: right; }
 
 /* Pré-laudo: plain-language hint under each field */

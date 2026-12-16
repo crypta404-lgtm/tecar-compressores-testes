@@ -4,11 +4,12 @@ import { DoorOpen, Expand, LayoutGrid, ShieldCheck, Truck, Wind, Wrench } from "
 import { EdCards, EdHead, EdSection, EdSplit, EdStatement } from "@/components/editorial";
 import { pageMeta } from "@/lib/page-meta";
 import { SafetyAir3D, preloadSafetyAir3D } from "@/components/safety-air-3d/safety-air-3d";
+import { waLink } from "@/lib/brand";
 
 // start downloading the 3D chunk while the page (and the opening screen) loads
 preloadSafetyAir3D();
 export const Route=createFileRoute("/safety-air")({head:()=>pageMeta("/safety-air","Safety Air | TecAr","Safety Air TecAr, solução modular para organização e proteção de instalações de ar comprimido em ambientes industriais críticos.","/assets/v2/safety-air-v2.jpg"),component:Page});
-function Page(){return <PageFrame><PageHero kicker="SAFETY AIR" title="Liberdade para o layout industrial." text="Uma solução modular para organizar, proteger e instalar o sistema de ar comprimido sem depender da construção civil tradicional." image="/assets/v2/safety-air-v2.jpg"><a href="https://wa.me/5541996441330?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TecAr." target="_blank" rel="noopener noreferrer" className="v2-primary">Solicitar estudo</a></PageHero>
+function Page(){return <PageFrame><PageHero kicker="SAFETY AIR" title="Liberdade para o layout industrial." text="Uma solução modular para organizar, proteger e instalar o sistema de ar comprimido sem depender da construção civil tradicional." image="/assets/v2/safety-air-v2.jpg"><a href={waLink("Olá, vim pelo site da TecAr.")} target="_blank" rel="noopener noreferrer" className="v2-primary">Solicitar estudo</a></PageHero>
 <section className="v2-section sa3d-section" id="modelo-3d"><div className="v2-container"><div className="sa3d-head"><div><span className="v2-kicker">EXPLORE EM 3D</span><h2>Veja o Safety Air por dentro.</h2></div></div><SafetyAir3D fallback="/assets/unique/official/safety-d-v2.webp"/></div></section>
 <EdSection>
  <span className="v2-kicker">O QUE É O SAFETY AIR</span>

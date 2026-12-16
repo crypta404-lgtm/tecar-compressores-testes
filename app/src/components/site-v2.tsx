@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { useSectionReveal } from "@/components/motion";
+import { waLink, brand } from "@/lib/brand";
 
 const productLinks = [
   ["/produtos","Visão geral"],
@@ -58,7 +59,7 @@ export function SiteHeader() {
   return <header className="tc-header" ref={headerRef}>
     <a href="#main-content" className="tc-skip-link">Ir para o conteúdo</a>
     <div className="v2-container tc-navrow">
-      <Link to="/" className="tc-logo" aria-label="TecAr Compressores, início"><img src="/assets/tecar/logo-cropped.png" alt="TecAr Compressores" width="160" height="68" /></Link>
+      <Link to="/" className="tc-logo" aria-label="TecAr Compressores, início"><img src={brand.logo.mark} alt="TecAr Compressores" width="160" height="68" /></Link>
       <nav className="tc-nav" aria-label="Navegação principal"><Link to="/diagnostico" activeProps={{ "data-active": "true" }}>Diagnósticos</Link>
         <Link to="/empresa" activeProps={{ "data-active": "true" }}>A TecAr</Link>
         <div className="tc-navgroup">
@@ -72,13 +73,13 @@ export function SiteHeader() {
         <Link to="/blog" activeProps={{ "data-active": "true" }}>Blog</Link>
 
       </nav>
-      <WhatsAppLink href="https://wa.me/5541996441330?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TecAr." className="tc-header-contact">Fale com a TecAr <span><ArrowUpRight size={20} aria-hidden="true" /></span></WhatsAppLink>
+      <WhatsAppLink href={waLink("Olá, vim pelo site da TecAr.")} className="tc-header-contact">Fale com a TecAr <span><ArrowUpRight size={20} aria-hidden="true" /></span></WhatsAppLink>
       <button ref={mobileToggleRef} className="tc-menu-toggle" type="button" aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={mobileOpen} aria-controls="tc-mobile-nav" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
     </div>
     {mobileOpen && <nav className="tc-mobile-nav" id="tc-mobile-nav" aria-label="Navegação móvel" onClick={(event) => { if ((event.target as HTMLElement).closest("a")) setMobileOpen(false); }}>
       <div className="tc-mobile-top"><Link to="/diagnostico">Diagnósticos</Link><Link to="/">Início</Link><Link to="/empresa">A TecAr</Link><Link to="/blog">Blog</Link></div>
       <div className="tc-mobile-columns"><div><strong>Produtos</strong>{productLinks.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</div><div><strong>Serviços</strong><Link to="/servicos">Visão geral</Link>{serviceLinks.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</div></div>
-      <div className="tc-mobile-bottom"><WhatsAppLink href="https://wa.me/5541996441330">Falar pelo WhatsApp <ArrowUpRight size={18} aria-hidden="true" /></WhatsAppLink><Link to="/trabalhe-conosco">Trabalhe conosco</Link></div>
+      <div className="tc-mobile-bottom"><WhatsAppLink href={waLink()}>Falar pelo WhatsApp <ArrowUpRight size={18} aria-hidden="true" /></WhatsAppLink><Link to="/trabalhe-conosco">Trabalhe conosco</Link></div>
     </nav>}
   </header>;
 }
@@ -86,8 +87,8 @@ export function SiteHeader() {
 export function SiteFooter(){
   return <footer className="v2-footer">
     <div className="v2-container v2-footer-grid">
-      <div className="v2-footer-brand"><img src="/assets/tecar/logo-cropped.png" alt="TecAr Compressores"/><p>Ar comprimido industrial: equipamentos, assistência, engenharia e locação.</p></div>
-      <div><h4>Curitiba</h4><p>R. das Carmelitas, 1935<br/>Boqueirão, Curitiba PR</p><a href="tel:+554133769966">(41) 3376-9966</a><a href="mailto:tecarindustrial@tecarcompressores.com.br">tecarindustrial@tecarcompressores.com.br</a></div>
+      <div className="v2-footer-brand"><img src={brand.logo.mark} alt="TecAr Compressores"/><p>Ar comprimido industrial: equipamentos, assistência, engenharia e locação.</p></div>
+      <div><h4>Curitiba</h4><p>R. das Carmelitas, 1935<br/>Boqueirão, Curitiba PR</p><a href={brand.contact.phoneHref}>{brand.contact.phone}</a><a href={`mailto:${brand.contact.email}`}>{brand.contact.email}</a></div>
       <div className="v2-footer-quick"><h4>Acesso rápido</h4><Link to="/diagnostico">Diagnóstico</Link><Link to="/manutencao">Manutenção</Link><Link to="/locacao">Locação</Link><Link to="/engenharia">Engenharia</Link><Link to="/tecar-connect">Monitoramento</Link><Link to="/blog">Blog</Link><Link to="/trabalhe-conosco">Trabalhe conosco</Link></div>
     </div>
 
@@ -109,5 +110,5 @@ export function PageHero({kicker,title,text,image,children}:{kicker?:string;titl
     <div className="v2-container v2-pagehero-grid"><div className="v2-pagehero-copy">{kicker&&<span className="v2-kicker">{kicker}</span>}<h1>{title}</h1><p>{text}</p>{children}</div></div>
   </section>}
 export function SectionHead({kicker,title,text}:{kicker?:string;title:string;text?:string}){return <div className="v2-sectionhead">{kicker&&<span className="v2-kicker">{kicker}</span>}<h2>{title}</h2>{text&&<p>{text}</p>}</div>}
-export function ContactBand({title="Precisa resolver algo no sistema de ar?",text="Descreva a necessidade. A TecAr direciona o próximo passo."}:{title?:string;text?:string}){return <section className="v2-contactband"><div className="v2-container v2-contactband-inner"><div><h2>{title}</h2><p>{text}</p></div><WhatsAppLink href="https://wa.me/5541996441330?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TecAr." className="v2-primary">Falar com especialista <ArrowUpRight size={20} aria-hidden="true" /></WhatsAppLink></div></section>}
+export function ContactBand({title="Precisa resolver algo no sistema de ar?",text="Descreva a necessidade. A TecAr direciona o próximo passo."}:{title?:string;text?:string}){return <section className="v2-contactband"><div className="v2-container v2-contactband-inner"><div><h2>{title}</h2><p>{text}</p></div><WhatsAppLink href={waLink("Olá, vim pelo site da TecAr.")} className="v2-primary">Falar com especialista <ArrowUpRight size={20} aria-hidden="true" /></WhatsAppLink></div></section>}
 export function VideoEmbed({id,title}:{id:string;title:string}){return <article className="v2-video-card"><div className="v2-video-wrap"><iframe src={"https://www.youtube-nocookie.com/embed/"+id} title={title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen/></div><h3>{title}</h3></article>}

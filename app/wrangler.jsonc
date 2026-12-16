@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tecar-compressores",
+  "name": "tecarcompressores",
   "compatibility_date": "2026-12-15",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",

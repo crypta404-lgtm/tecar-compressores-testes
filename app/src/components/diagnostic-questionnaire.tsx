@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { WhatsAppLink } from "@/components/site-v2";
+import { waLink } from "@/lib/brand";
 
 type Variant = "compact" | "full";
 
@@ -115,7 +116,7 @@ export function DiagnosticQuestionnaire({variant="full"}:{variant?:Variant}) {
   const steps = compact ? 10 : 8;
   const done = step >= steps;
   const route = useMemo(()=>getRoute(answers),[answers]);
-  const whatsapp = useMemo(()=>"https://wa.me/5541996441330?text="+encodeURIComponent(buildMessage(answers,variant)),[answers,variant]);
+  const whatsapp = useMemo(()=>waLink(buildMessage(answers,variant)),[answers,variant]);
 
   const limits:Record<keyof Answers,number>={goal:80,impact:80,system:60,details:500,symptom:80,pressure:80,onset:80,readings:350,maintenance:350,urgency:60,city:80,company:100,name:80};
   const set = (key:keyof Answers,value:string)=>setAnswers((prev)=>({...prev,[key]:value.slice(0,limits[key])}));

@@ -7,6 +7,7 @@ import editorialCss from "../tecar-editorial.css?url";
 import corporateCss from "../tecar-corporate.css?url";
 import appMetaJson from "../app-meta.json";
 import { scrollScrubTheme } from "../scroll-scrub-scenes";
+import { brand } from "@/lib/brand";
 
 type AppMeta = { og_title?: string|null; og_description?: string|null; og_image_url?: string|null; favicon_url?: string|null; og_video_url?: string|null };
 const appMeta = appMetaJson as AppMeta;
@@ -48,13 +49,13 @@ function buildHead(meta: AppMeta) {
 }
 
 function NotFoundComponent() {
-  return <main className="systemPage"><img src="/assets/tecar/logo.gif" alt="TecAr Compressores"/><h1>404</h1><p>Esta pagina nao foi encontrada.</p><a href="/">Voltar ao inicio</a></main>;
+  return <main className="systemPage"><img src={brand.logo.animated} alt="TecAr Compressores"/><h1>404</h1><p>Esta pagina nao foi encontrada.</p><a href="/">Voltar ao inicio</a></main>;
 }
 
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   useEffect(() => { console.error(error); }, [error]);
-  return <main className="systemPage"><img src="/assets/tecar/logo.gif" alt="TecAr Compressores"/><h1>Algo nao carregou</h1><p>Tente novamente ou volte para a pagina inicial.</p><div><button onClick={() => { router.invalidate(); reset(); }}>Tentar novamente</button><a href="/">Inicio</a></div></main>;
+  return <main className="systemPage"><img src={brand.logo.animated} alt="TecAr Compressores"/><h1>Algo nao carregou</h1><p>Tente novamente ou volte para a pagina inicial.</p><div><button onClick={() => { router.invalidate(); reset(); }}>Tentar novamente</button><a href="/">Inicio</a></div></main>;
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({

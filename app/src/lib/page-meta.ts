@@ -1,4 +1,5 @@
-export const SITE_ORIGIN="https://www.tecarcompressores.com.br";
+import { SITE_ORIGIN } from "./brand";
+export { SITE_ORIGIN };
 export function pageMeta(path:string,title:string,description:string,image="/assets/v2/compressors.jpg"){
   const url=SITE_ORIGIN+(path==="/"?"":path);
   return {
