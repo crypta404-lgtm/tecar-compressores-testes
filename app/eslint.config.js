@@ -5,10 +5,8 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  // Formatting is prettier's job (`bun run format`), NOT a lint error — lint
-  // reports real code problems only. Vendored packages/ and generated files
-  // are not ours to lint.
-  { ignores: ["dist", ".output", ".vinxi", "packages", "scripts", "src/routeTree.gen.ts"] },
+  // Formatação é do prettier (`bun run format`); o lint aponta só problemas de código.
+  { ignores: ["dist", ".output", ".vinxi", ".vercel", "scripts", "src/routeTree.gen.ts"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

@@ -27,9 +27,9 @@ export function RichText({ text }: { text: string }) {
 export const anchorId = (text: string) =>
   text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** Every picture says what it is: AI illustration or file image. */
+/** Toda imagem diz o que é: ilustração ou foto de arquivo. */
 const captionFor = (p: Picture) =>
-  p.caption ?? (p.src.includes("/unique/generated/") ? "Imagem ilustrativa criada por IA" : "Imagem de arquivo");
+  p.caption ?? (p.src.includes("/ilustracoes/") ? "Imagem ilustrativa" : "Imagem de arquivo");
 
 export function Photo({ picture, className, eager = false, caption = true }: { picture: Picture; className?: string; eager?: boolean; caption?: boolean }) {
   return <figure className={"jr-photo" + (className ? " " + className : "")}>

@@ -13,7 +13,7 @@ export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug
 export const NEWS: NewsItem[] = [
   {
     id: "bandeira-verde-dezembro-2026",
-    image: { src: "/assets/unique/generated/rental-hero.webp", alt: "Compressor industrial em um galpão" },
+    image: { src: "/assets/ilustracoes/rental-hero.webp", alt: "Compressor industrial em um galpão" },
     date: "2026-11-27",
     title: "Energia: Aneel mantém bandeira verde em dezembro",
     text: [
@@ -46,7 +46,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "compressed-air-challenge-vazamentos-2026",
-    image: { src: "/assets/unique/generated/diagnostic-hero.webp", alt: "Instrumento de medição ao lado de um compressor" },
+    image: { src: "/assets/ilustracoes/diagnostic-hero.webp", alt: "Instrumento de medição ao lado de um compressor" },
     date: "2026-05-01",
     monthOnly: true,
     title: "Compressed Air Challenge atualiza material técnico sobre vazamentos",

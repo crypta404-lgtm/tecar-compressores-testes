@@ -105,7 +105,7 @@ const CUTOUT_IMAGE=/\/corporate\/|\/products\/|tecar-connect/;
 export function PageHero({kicker,title,text,image,children}:{kicker?:string;title:string;text:string;image:string;children?:ReactNode}){
   const cutout=CUTOUT_IMAGE.test(image);
   return <section className={"v2-pagehero v2-pagehero-glass"+(cutout?" is-cutout":"")}>
-    <div className="v2-pagehero-media"><img src={image} alt={image.includes("/unique/generated/")?"Imagem ilustrativa criada por IA":""}/></div>
+    <div className="v2-pagehero-media"><img src={image} alt={image.includes("/ilustracoes/")?"Imagem ilustrativa":""}/></div>
     <div className="v2-container v2-pagehero-grid"><div className="v2-pagehero-copy">{kicker&&<span className="v2-kicker">{kicker}</span>}<h1>{title}</h1><p>{text}</p>{children}</div></div>
   </section>}
 export function SectionHead({kicker,title,text}:{kicker?:string;title:string;text?:string}){return <div className="v2-sectionhead">{kicker&&<span className="v2-kicker">{kicker}</span>}<h2>{title}</h2>{text&&<p>{text}</p>}</div>}

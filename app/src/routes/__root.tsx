@@ -5,12 +5,10 @@ import appCss from "../styles.css?url";
 import siteV2Css from "../site-v2.css?url";
 import editorialCss from "../tecar-editorial.css?url";
 import corporateCss from "../tecar-corporate.css?url";
-import { reportHiggsfieldError } from "../lib/higgsfield-error-reporting";
 import appMetaJson from "../app-meta.json";
 import { scrollScrubTheme } from "../scroll-scrub-scenes";
 
-declare const __HF_DESIGN_INSPECTOR__: boolean;
-type AppMeta = { og_title?: string|null; og_description?: string|null; og_image_url?: string|null; favicon_url?: string|null; og_video_url?: string|null; marketplace_cover_url?: string|null };
+type AppMeta = { og_title?: string|null; og_description?: string|null; og_image_url?: string|null; favicon_url?: string|null; og_video_url?: string|null };
 const appMeta = appMetaJson as AppMeta;
 
 function buildHead(meta: AppMeta) {
@@ -58,7 +56,7 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
-  useEffect(() => { reportHiggsfieldError(error instanceof Error ? error : new Error("Unexpected route error"), { boundary: "root_error" }); }, [error]);
+  useEffect(() => { console.error(error); }, [error]);
   return <main className="systemPage"><img src="/assets/tecar/logo.gif" alt="TecAr Compressores"/><h1>Algo nao carregou</h1><p>Tente novamente ou volte para a pagina inicial.</p><div><button onClick={() => { router.invalidate(); reset(); }}>Tentar novamente</button><a href="/">Inicio</a></div></main>;
 }
 
@@ -76,11 +74,5 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  useEffect(() => {
-    if (!__HF_DESIGN_INSPECTOR__) return;
-    void import("../module/design-inspector/runtime")
-      .then(({ installHiggsfieldDesignInspector }) => installHiggsfieldDesignInspector())
-      .catch((error) => reportHiggsfieldError(error instanceof Error ? error : new Error("Design inspector failed"), { boundary: "design_inspector" }));
-  }, []);
   return <QueryClientProvider client={queryClient}><Outlet /></QueryClientProvider>;
 }

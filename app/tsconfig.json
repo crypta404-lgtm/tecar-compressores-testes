@@ -12,8 +12,7 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": false,
     "noEmit": true,
-    // Lets the root route import app-meta.json (page metadata committed by the
-    // marketplace meta API) at build time.
+    // Permite importar o app-meta.json (metadados das páginas) no build.
     "resolveJsonModule": true,
 
     /* Linting */
@@ -24,8 +23,7 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "@/*": ["./src/*"],
-      "@higgsfield-ai/icons/*": ["./src/lib/quanta-icons.ts"]
+      "@/*": ["./src/*"]
     }
   }
 }

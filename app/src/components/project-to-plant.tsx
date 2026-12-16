@@ -96,7 +96,7 @@ export function ProjectToPlant() {
         </div>
       </div>
       <figure className="ptp-photo">
-        <img src="/assets/unique/generated/compressor-hero-v2.webp" alt="Casa de máquinas com compressores, reservatório, filtros e rede em alumínio azul" loading="lazy" />
+        <img src="/assets/ilustracoes/compressor-hero-v2.webp" alt="Casa de máquinas com compressores, reservatório, filtros e rede em alumínio azul" loading="lazy" />
         <figcaption>Imagem ilustrativa</figcaption>
       </figure>
     </div>

@@ -1,185 +1,92 @@
-/* Cascade layer order: reset lowest, then Tailwind/Quanta base, then
- * components and finally utilities — so Quanta's q-* utilities (e.g.
- * q-button-*) always win over global element resets. */
 @layer reset, theme, base, components, utilities;
 
 @import "tailwindcss" source(none);
 @source "../src";
-@source "../packages/app-landing/src";
-@source "../packages/quanta/src";
-@import "@higgsfield/quanta/tailwind.css";
 
-/* New in-app Quanta-style components (moved out of the quanta package). Their
- * CSS uses Tailwind v4 @utility/@source, so it must load through this tailwind
- * entry. Ordering mirrors quanta's components.css (composer after button;
- * media-card + generation-card after media). */
-@import "./components/composer/composer.css";
-@import "./components/media-card/media-card.css";
-@import "./components/generation-card/generation-card.css";
-@import "./components/setting-trigger/setting-trigger.css";
-@import "./components/prompt-box/prompt-box.css";
-@import "./components/icon-tile/icon-tile.css";
-
-@import "tw-animate-css";
-/* shadcn v4 base (scrollbar/scroll-fade utilities, toast base) for src/components/ui */
-@import "shadcn/tailwind.css";
-
-@custom-variant dark (&:where([data-theme="default-dark"], [data-theme="default-dark"] *));
-
-/*
- * Quanta is the visual source of truth. This file imports Quanta's Tailwind
- * entry once; that entry brings in primitives, semantic theme variables,
- * typography, z-index, border-width, and q-* component utilities.
- *
- * Generated app layout should use normal Tailwind spacing (`p-4`, `gap-2`,
- * `mt-6`, `h-10`) and Quanta semantic utilities for color/type
- * (`bg-q-background-primary`, `text-q-body-md-regular`). Do not use old numeric
- * token classes such as `px-400` / `gap-200`, and do not reach for raw
- * q-spacing vars in app code. Quanta component internals own their q-* classes.
- *
- * The `--spacing: 0.25rem` restoration keeps native Tailwind layout utilities
- * stable for generated apps and legacy scaffold components. The inline theme
- * aliases below keep shadcn-style imports rendering while new UI migrates to
- * Quanta components.
- */
-@theme {
-  --spacing: 0.25rem;
+/* Fonte Inter hospedada no próprio site. */
+/* cyrillic-ext */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter/inter-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-
-  --color-background: var(--hf-color-background-primary);
-  --color-foreground: var(--hf-color-text-primary);
-  --color-card: var(--hf-color-background-secondary);
-  --color-card-foreground: var(--hf-color-text-primary);
-  --color-popover: var(--hf-color-background-secondary);
-  --color-popover-foreground: var(--hf-color-text-primary);
-  --color-primary: var(--hf-color-button-brand);
-  --color-primary-foreground: var(--hf-color-button-label-brand);
-  --color-secondary: var(--hf-color-background-secondary);
-  --color-secondary-foreground: var(--hf-color-text-primary);
-  --color-muted: var(--hf-color-background-tertiary);
-  --color-muted-foreground: var(--hf-color-text-secondary);
-  --color-accent: var(--hf-color-overlay-hover);
-  --color-accent-foreground: var(--hf-color-text-primary);
-  /* shadcn v4 components use text-destructive on tinted fills — needs the
-   * bright brand red, not the dark error surface */
-  --color-destructive: var(--hf-color-button-destructive);
-  --color-destructive-foreground: var(--hf-color-button-label-destructive);
-  --color-border: var(--hf-color-border-default);
-  --color-input: var(--hf-color-border-default);
-  --color-ring: var(--hf-color-border-focus);
-  --color-ring-offset-background: var(--hf-color-background-primary);
-
-  --color-chart-1: var(--hf-color-lime-500);
-  --color-chart-2: var(--hf-color-pink-500);
-  --color-chart-3: var(--hf-color-blue-500);
-  --color-chart-4: var(--hf-color-yellow-500);
-  --color-chart-5: var(--hf-color-purple-500);
-
-  --color-sidebar: var(--hf-color-background-secondary);
-  --color-sidebar-foreground: var(--hf-color-text-primary);
-  --color-sidebar-primary: var(--hf-color-button-brand);
-  --color-sidebar-primary-foreground: var(--hf-color-button-label-brand);
-  --color-sidebar-accent: var(--hf-color-overlay-hover);
-  --color-sidebar-accent-foreground: var(--hf-color-text-primary);
-  --color-sidebar-border: var(--hf-color-border-default);
-  --color-sidebar-ring: var(--hf-color-border-focus);
-
-  --font-grotesk: var(--hf-type-family-grotesk);
+/* cyrillic */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter/inter-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
-/* Fills used by src/components/ui (badge, tabs, marketing-button), mapped to
- * Quanta's --hf-gradient-* tokens. */
-@utility badge-gradient-blue {
-  background-image: var(--hf-gradient-badge-blue);
-}
-@utility badge-gradient-pink {
-  background-image: var(--hf-gradient-badge-pink);
-}
-@utility badge-gradient-purple {
-  background-image: var(--hf-gradient-badge-purple);
-}
-@utility glass-sheen {
-  background-image: var(--hf-gradient-glass-sheen);
-}
-@utility gloss-lime {
-  background-image:
-    var(--hf-gradient-special-gloss-lime-angled),
-    linear-gradient(90deg, var(--hf-color-lime-500), var(--hf-color-lime-500));
-}
-@utility gloss-pink {
-  background-image:
-    var(--hf-gradient-special-gloss-pink),
-    linear-gradient(90deg, var(--hf-color-pink-500), var(--hf-color-pink-500));
+/* greek-ext */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter/inter-greek-ext.woff2") format("woff2");
+  unicode-range: U+1F00-1FFF;
 }
 
-/* Toast skin (Figma node 4085:2671): compact glass pill, kind-colored fills */
-[data-sonner-toast][data-styled="true"] {
-  width: fit-content;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--hf-color-transparent-light-05);
-  border-radius: var(--hf-radius-300, 12px);
-  background: var(--hf-color-glass-dark);
-  backdrop-filter: blur(40px);
-  box-shadow: 0 6px 6px rgb(0 0 0 / 0.25);
-  color: var(--hf-color-text-primary);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-}
-[data-sonner-toast][data-type="success"] {
-  border-color: var(--hf-color-transparent-light-15);
-  background: #68b922; /* toast/success — raw value in Figma, no hf token */
-  backdrop-filter: none;
-}
-[data-sonner-toast].toast-new {
-  border-color: var(--hf-color-transparent-light-15);
-  background: #7a58ff; /* toast/new — raw value in Figma, no hf token */
-  backdrop-filter: none;
-}
-[data-sonner-toast] [data-close-button] {
-  position: static;
-  order: 9;
-  margin-left: 4px;
-  border: none;
-  background: transparent;
-  color: inherit;
-  transform: none;
-}
-[data-sonner-toast] [data-close-button]:hover {
-  background: var(--hf-color-overlay-hover);
+/* greek */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter/inter-greek.woff2") format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
 
-:root {
-  --radius: 0.625rem;
+/* vietnamese */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter/inter-vietnamese.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 
+/* latin-ext */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Base do documento. */
 @layer base {
   html {
-    background-color: var(--hf-color-background-primary);
-    color: var(--hf-color-text-primary);
-    color-scheme: dark;
+    background-color: #fff;
+    color: #1a1a1a;
   }
 
   body {
     min-height: 100vh;
-    background-color: var(--hf-color-background-primary);
-    color: var(--hf-color-text-primary);
-    font-family: var(--hf-type-family-secondary);
   }
 
   * {
-    border-color: var(--hf-color-border-default);
+    border-color: rgba(0, 0, 0, 0.1);
   }
 }
 

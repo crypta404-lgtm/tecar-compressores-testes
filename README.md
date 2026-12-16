@@ -1,10 +1,10 @@
-# TecAr Compressores — site de testes
+# TecAr Compressores — site institucional
 
 Cópia independente do site público, baseada no commit a756b08.
 
 - Site de testes: https://tecar-compressores-testes.vercel.app
 - Projeto Vercel: tecar-compressores-testes (cry-pta)
-- Branch de trabalho: feat/test-site
+- Branch de produção: main
 - Aplicação: app/
 
 ## Desenvolvimento

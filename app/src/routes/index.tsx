@@ -17,7 +17,7 @@ const services = [
   { to: "/manutencao", number: "01", title: "Manutenção", text: "Assistência preventiva e corretiva. Cuidado contínuo com a disponibilidade do seu sistema.", image: "/assets/editorial/service.webp" },
   { to: "/engenharia", number: "02", title: "Engenharia", text: "Projetos, medições e estudos orientados à eficiência da sua operação.", image: "/assets/editorial/engineering.webp" },
   { to: "/locacao", number: "03", title: "Locação", text: "Equipamentos para contingência, expansão e demandas temporárias.", image: "/assets/editorial/rental.webp" },
-  { to: "/tecar-connect", number: "04", title: "TecAr Connect", text: "Monitoramento remoto de parâmetros e alarmes. Informação para agir.", image: "/assets/unique/generated/service-monitoring.webp" },
+  { to: "/tecar-connect", number: "04", title: "TecAr Connect", text: "Monitoramento remoto de parâmetros e alarmes. Informação para agir.", image: "/assets/ilustracoes/service-monitoring.webp" },
 ] as const;
 
 const yearsActive = new Date().getFullYear() - 1999;
