@@ -16,7 +16,7 @@ Domínio canônico: https://www.tecarcompressores.com.br
 ## Primeiro deploy no Cloudflare
 As páginas são pré-renderizadas no build e servidas como arquivos estáticos.
 O Worker (`src/server.ts`) só atende robots.txt, sitemap.xml, redirects antigos e 404.
-Os cabeçalhos de segurança das páginas estáticas ficam em `public/_headers`.
+Os cabeçalhos de segurança são gerados no build por `scripts/gerar-headers.ts` (não edite `_headers` à mão).
 
 Autentique a conta corporativa no Wrangler (`npx wrangler login`) e use:
 
@@ -40,7 +40,32 @@ Escolher www como principal e redirecionar o domínio sem www para ele.
 - Testar sitemap.xml e robots.txt.
 - Testar os redirects antigos:
   - /a-empresa -> /empresa
-  - /blog-list -> /conteudo
-  - /blog -> /conteudo
-  - artigo antigo de vazamentos -> /conteudo
+  - /blog-list -> /blog
 - Enviar o sitemap ao Google Search Console.
+
+## Segurança
+
+### No código
+- Política única em `src/lib/security-headers.server.ts`. O build calcula o hash de cada script inline e grava uma CSP por página. Script sem hash não executa.
+- Para usar um serviço externo novo (Analytics, Pixel, mapa), libere a origem exata nesse arquivo. Nunca use `unsafe-inline` em `script-src`.
+- `src/lib/request-guard.server.ts` recusa varreduras e o endpoint de server functions. Se o site passar a usar server functions, libere-o ali e reveja CSRF e validação.
+- `public/.well-known/security.txt` vence em 01/12/2027: renovar a data.
+
+### No painel da Cloudflare
+1. SSL/TLS: modo Full (strict), Always Use HTTPS, TLS mínimo 1.2, TLS 1.3 ligado.
+2. Security: ligar Cloudflare Managed Ruleset e Bot Fight Mode.
+3. **Deixar desligados** Rocket Loader e Email Address Obfuscation: alteram o HTML e quebram os hashes ou a hidratação.
+4. Redirect Rule: domínio sem www -> `https://www.tecarcompressores.com.br` (301).
+5. DNSSEC: ligar só depois da troca dos servidores de nome, copiando o registro DS para o Registro.br.
+6. CAA: restringir às autoridades certificadoras que a Cloudflare usa.
+7. E-mail: manter SPF e DKIM e publicar DMARC em `p=none`; subir para `quarantine` e `reject` depois de ler os relatórios.
+8. Com o domínio oficial no ar, pôr `"workers_dev": false` e `"preview_urls": false` no `wrangler.jsonc`.
+
+### Contas
+- 2FA (chave física ou app, não SMS) em Cloudflare, GitHub, Registro.br e no e-mail que recupera essas contas.
+- Token de deploy da Cloudflare restrito a este Worker, sem usar a Global API Key.
+
+### HSTS
+Está em 2 anos, só para o endereço acessado. `includeSubDomains` e `preload` foram retirados de propósito: se algum subdomínio
+(webmail, por exemplo) não tiver HTTPS válido, o navegador o bloqueia, e sair do preload leva meses.
+Ligar só depois de conferir todos os subdomínios na exportação do DNS.

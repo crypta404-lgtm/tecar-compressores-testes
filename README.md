@@ -17,7 +17,7 @@ As credenciais e os vínculos locais de publicação não são versionados.
 ## Imagens e cache
 
 Tudo em `app/public/assets/` é servido com `Cache-Control: public, max-age=31536000, immutable`
-(regra em `app/public/_headers`). O navegador e a CDN guardam esses arquivos por um ano sem revalidar.
+(regra em `app/scripts/gerar-headers.ts`). O navegador e a CDN guardam esses arquivos por um ano sem revalidar.
 
 Nunca sobrescreva uma imagem já publicada com o mesmo nome: crie um arquivo novo (ex.: `-v2`, `-v3`) e
 atualize as referências. Senão quem já visitou o site continua vendo a versão antiga.

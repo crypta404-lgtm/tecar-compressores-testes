@@ -5,7 +5,6 @@ import { ARTICLES, type Article, type Block, type Picture } from "@/content/blog
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
 /** Serif used for newspaper headlines; added to the head of blog pages only. */
-export const SERIF_LINK = { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" };
 
 /** Renders text with inline [label](url) links. */
 export function RichText({ text }: { text: string }) {

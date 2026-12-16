@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { plain, rejectRequest } from "./lib/request-guard.server";
 import { applySecurityHeaders } from "./lib/security-headers.server";
 
 type ServerEntry = {
@@ -45,8 +46,10 @@ export default {
       return applySecurityHeaders(new Response(null, { status: 204, headers: { Allow: "GET, HEAD, OPTIONS" } }));
     }
     if (method !== "GET" && method !== "HEAD") {
-      return applySecurityHeaders(new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD, OPTIONS", "Content-Type": "text/plain; charset=utf-8" } }));
+      return applySecurityHeaders(plain(405, "Method Not Allowed", { Allow: "GET, HEAD, OPTIONS" }));
     }
+    const rejected = import.meta.env.DEV ? undefined : rejectRequest(request);
+    if (rejected) return applySecurityHeaders(rejected);
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

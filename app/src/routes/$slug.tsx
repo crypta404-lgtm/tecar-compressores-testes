@@ -6,7 +6,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageFrame, ContactBand } from "@/components/site-v2";
 import { StructuredData } from "@/components/StructuredData";
-import { anchorId, ArticleBody, formatDate, Photo, readingMinutes, SERIF_LINK, Story } from "@/components/blog";
+import { anchorId, ArticleBody, formatDate, Photo, readingMinutes, Story } from "@/components/blog";
 import { ARTICLES, getArticle, NEWS, type Article } from "@/content/blog";
 import { pageMeta, SITE_ORIGIN } from "@/lib/page-meta";
 
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/$slug")({
         { property: "article:published_time", content: article.date },
         { property: "article:modified_time", content: article.updated ?? article.date },
       ],
-      links: [...base.links, SERIF_LINK],
+      links: base.links,
     };
   },
   component: Page,

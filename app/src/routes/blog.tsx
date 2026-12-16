@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageFrame, ContactBand } from "@/components/site-v2";
 import { StructuredData } from "@/components/StructuredData";
-import { formatDate, Photo, SERIF_LINK, Story } from "@/components/blog";
+import { formatDate, Photo, Story } from "@/components/blog";
 import { ARTICLES, NEWS } from "@/content/blog";
 import { pageMeta, SITE_ORIGIN } from "@/lib/page-meta";
 
@@ -23,10 +23,7 @@ const JSON_LD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/blog")({
-  head: () => {
-    const base = pageMeta("/blog", TITLE, DESCRIPTION, LEAD.cover.src);
-    return { ...base, links: [...base.links, SERIF_LINK] };
-  },
+  head: () => pageMeta("/blog", TITLE, DESCRIPTION, LEAD.cover.src),
   component: Page,
 });
 
